@@ -12,7 +12,7 @@
             width: 800px;
             height: 500px;
             border: 1px solid black;
-            background: #ffffff;
+            background: black;
         }
 
         #spacecraft {
@@ -27,9 +27,9 @@
         }
 
         .asteroid {
-            width: 20px;
-            height: 20px;
-            background-color: red;
+            width: 10px;
+            height: 10px;
+            background-color: white;
             border-radius: 50%;
             position: absolute;
             left: 0;
@@ -47,6 +47,11 @@
         <div id="asteroid2" class="asteroid"></div>
         <div id="asteroid3" class="asteroid"></div>
         <div id="asteroid4" class="asteroid"></div>
+        <div id="asteroid5" class="asteroid"></div>
+        <div id="asteroid6" class="asteroid"></div>
+        <div id="asteroid7" class="asteroid"></div>
+        <div id="asteroid8" class="asteroid"></div>
+        <div id="asteroid9" class="asteroid"></div>
     </div>
     <script>
         var spacecraft = document.querySelector('#spacecraft');
@@ -56,10 +61,16 @@
             { x: 200, y: 20 },
             { x: 300, y: 10 },
             { x: 500, y: 30 },
-            { x: 700, y: 40 }
+            { x: 700, y: 40 },
+            { x: 150, y: 0 },
+            { x: 250, y: 20 },
+            { x: 350, y: 10 },
+            { x: 550, y: 30 },
+            { x: 650, y: 40 }
         );
 
         var stepper = window.setInterval(moveAsteroids, 50);
+        var intervalCounter = 0;
 
         spacecraft.style.left = x + 'px';
 
@@ -77,37 +88,40 @@
         };
 
         function moveAsteroids() {
-            for ( let i = 0; i < asteroids.length; i++ ) {
-                asteroids[ i ].y += ( i + 6 );
+            intervalCounter++;
+            for (let i = 0; i < asteroids.length; i++) {
+                asteroids[i].y += (i + 6);
                 displayAsteroid(i);
 
-                if (asteroids[ i ].y >= 470) {
+                if (asteroids[i].y >= 470) {
                     detectCollision(i);
                 }
 
-                if (asteroids[ i ].y >= 480) {
-                    rebirthAsteroid( i );
+                if (asteroids[i].y >= 480) {
+                    rebirthAsteroid(i);
                 }
             }
         }
 
-        function rebirthAsteroid( i ) {
-            asteroids[ i ].y = 0;
-            asteroids[ i ].x = Math.random() * 750;
-            displayAsteroid( i );
+        function rebirthAsteroid(i) {
+            asteroids[i].y = 0;
+            asteroids[i].x = Math.random() * 750;
+            displayAsteroid(i);
         }
 
-        function displayAsteroid( i ) {
+        function displayAsteroid(i) {
             let asteroid = document.querySelector('#asteroid' + i);
-            asteroid.style.top  = asteroids[ i ].y + 'px';
-            asteroid.style.left = asteroids[ i ].x + 'px';
+            asteroid.style.top = asteroids[i].y + 'px';
+            asteroid.style.left = asteroids[i].x + 'px';
         }
 
-        function detectCollision( i ) {
-            if (asteroids[ i ].x > x - 20 &&
-                asteroids[ i ].x < x + 30 ) {
+        function detectCollision(i) {
+            if (asteroids[i].x > x - 20 &&
+                asteroids[i].x < x + 30) {
                 window.clearInterval(stepper);
-                alert("Game over");
+                if (confirm("Game over nach " + intervalCounter * 50 / 1000 + " Sekunden" + "\n\nNeustart?")) {
+                    window.location.reload();
+                }
             }
         }
 
